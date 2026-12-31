@@ -343,7 +343,7 @@ public final class Powers {
 				// charge: sparks collapse into the chest
 				ring(level, chest, TEAL, (d.ult - 30) * 0.08, 16);
 				p.setDeltaMovement(p.getDeltaMovement().scale(0.3));
-				p.hurtMarked = true;
+				p.syncVelocity = true;
 			} else if (d.ult % 5 == 0) {
 				beam(p, d, 40, 2.5, 10);
 				shake(p, 10);
@@ -420,7 +420,7 @@ public final class Powers {
 
 	static void fling(Entity e, Vec3 velocity) {
 		e.setDeltaMovement(velocity);
-		e.hurtMarked = true;
+		e.syncVelocity = true;
 	}
 
 	private static boolean breakable(ServerPlayer p, BlockPos pos) {
