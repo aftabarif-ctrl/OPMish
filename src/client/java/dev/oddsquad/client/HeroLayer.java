@@ -45,7 +45,7 @@ public class HeroLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 		pose.translate(0, 1.5f, 0);
 		if (hero.anim() == Powers.ANIM_LAND) pose.scale(1.08f, 1 - 0.18f * hero.animTicks() / 10f, 1.08f);
 		pose.scale(scale, scale, scale);
-		if (progress < 1) pose.mulPose(Axis.YP.rotationDegrees((1 - progress) * 720));
+		if (progress < 1) pose.rotateDegrees(Axis.YP, (1 - progress) * 720);
 		if (nyx && hero.airborne()) pose.translate(0, (float) Math.sin(time * 0.12f) * 0.06f, 0);
 		pose.translate(0, -1.5f, 0);
 
@@ -62,8 +62,8 @@ public class HeroLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 			for (int i = 0; i < (hero.barrier() || progress < 1 ? 3 : 1); i++) {
 				pose.pushPose();
 				pose.translate(0, 0.7f, 0);
-				pose.mulPose(Axis.YP.rotationDegrees(time * 8 + i * 60));
-				pose.mulPose(Axis.XP.rotationDegrees(18 + i * 55));
+				pose.rotateDegrees(Axis.YP, time * 8 + i * 60);
+				pose.rotateDegrees(Axis.XP, 18 + i * 55);
 				float radius = hero.barrier() ? 18 : 11;
 				collector.submitCustomGeometry(pose, RenderTypes.armorCutoutNoCull(WHITE),
 						(p, out) -> Mesh.ring(p, out, FULL_BRIGHT, color, 0, radius, 0.35f));
@@ -93,15 +93,15 @@ public class HeroLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 		boolean leg = part == Part.RIGHT_LEG || part == Part.LEFT_LEG;
 		boolean nyx = hero.hero() == Powers.NYX;
 		if (hero.anim() == Powers.ANIM_CHARGE && arm) {
-			pose.mulPose(Axis.XP.rotationDegrees(nyx ? -150 : -80));
-			pose.mulPose(Axis.ZP.rotationDegrees(side * (nyx ? -25 : 20) + (float) Math.sin(time * 1.6f) * 3));
+			pose.rotateDegrees(Axis.XP, nyx ? -150 : -80);
+			pose.rotateDegrees(Axis.ZP, side * (nyx ? -25 : 20) + (float) Math.sin(time * 1.6f) * 3);
 		} else if (hero.anim() == Powers.ANIM_ATTACK && arm && right) {
-			pose.mulPose(Axis.XP.rotationDegrees(-90 - 10 * (float) Math.sin(hero.animTicks() * 0.5f)));
+			pose.rotateDegrees(Axis.XP, -90 - 10 * (float) Math.sin(hero.animTicks() * 0.5f));
 		} else if (hero.airborne()) {
-			if (arm) pose.mulPose(Axis.ZP.rotationDegrees(side * (nyx ? 28 + (float) Math.sin(time * 0.12f) * 5 : 14)));
-			if (leg) pose.mulPose(Axis.XP.rotationDegrees(nyx ? (right ? 8 : 22) : 25));
+			if (arm) pose.rotateDegrees(Axis.ZP, side * (nyx ? 28 + (float) Math.sin(time * 0.12f) * 5 : 14));
+			if (leg) pose.rotateDegrees(Axis.XP, nyx ? (right ? 8 : 22) : 25);
 		} else if (arm) {
-			pose.mulPose(Axis.ZP.rotationDegrees(side * (2 + (float) Math.sin(time * 0.08f) * 2)));
+			pose.rotateDegrees(Axis.ZP, side * (2 + (float) Math.sin(time * 0.08f) * 2));
 		}
 	}
 
