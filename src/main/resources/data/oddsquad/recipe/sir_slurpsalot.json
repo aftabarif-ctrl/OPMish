@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " S ",
+  " I ",
+  "IBI"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:slime_ball"
+ },
+ "result": {
+  "id": "oddsquad:sir_slurpsalot"
+ }
+}

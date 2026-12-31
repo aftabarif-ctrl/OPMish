@@ -1,0 +1,3 @@
+{"schemaVersion":1,"id":"oddsquad","version":"${version}","name":"Oddsquad: Nyx & Rhett","description":"A psychic, a cyborg and a very rude ladle.","environment":"*",
+"entrypoints":{"main":["dev.oddsquad.Oddsquad"],"client":["dev.oddsquad.client.OddsquadClient"]},
+"depends":{"fabricloader":">=0.20.1","minecraft":"~26.3","java":">=25","fabric-api":"*"}}
